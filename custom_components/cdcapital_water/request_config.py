@@ -10,8 +10,10 @@ from .const import (
     CONF_HEADERS,
     CONF_METHOD,
     CONF_URL,
+    CONF_PAYMENT_URL,
     DEFAULT_MAX_RESULT_COUNT,
     DEFAULT_REQUEST_HEADERS,
+    PAYMENT_API_BASE,
 )
 
 
@@ -37,9 +39,14 @@ def build_request_config(
         f"{API_BASE}/{clean_id}/custCharge"
         f"?billMonth=0&SkipCount=0&MaxResultCount={max_result_count}"
     )
+    payment_url = (
+        f"{PAYMENT_API_BASE}/{clean_id}/custPayMent"
+        f"?SkipCount=0&MaxResultCount={max_result_count}"
+    )
 
     return {
         CONF_URL: url,
+        CONF_PAYMENT_URL: payment_url,
         CONF_METHOD: "GET",
         CONF_HEADERS: headers,
         CONF_BODY: None,
