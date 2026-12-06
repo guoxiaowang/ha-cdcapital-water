@@ -34,7 +34,6 @@ async def async_setup_entry(
     entities: list[SensorEntity] = [
         CdCapitalWaterSensor(coordinator, entry, key, meta, name)
         for key, meta in SENSOR_TYPES.items()
-        if key in coordinator.mapping
     ]
     entities.append(CdCapitalWaterRawSensor(coordinator, entry, name))
     async_add_entities(entities)
