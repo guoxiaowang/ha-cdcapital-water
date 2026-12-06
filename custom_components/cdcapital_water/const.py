@@ -17,6 +17,7 @@ CONF_SCAN_INTERVAL = "scan_interval"
 CONF_NAME = "name"
 CONF_TOKEN = "token"
 CONF_ACCOUNT_ID = "account_id"
+CONF_PAYMENT_URL = "payment_url"
 
 DEFAULT_NAME = "水费"
 DEFAULT_SCAN_INTERVAL = 24  # 小时
@@ -24,6 +25,7 @@ DEFAULT_TIMEOUT = 30
 
 # 接口地址。URL 里的数字是账户 ID（响应根对象的 id，不是户号 custCode）
 API_BASE = "https://wechat.cdjqsw.cn/api/app/weChatCharge"
+PAYMENT_API_BASE = "https://wechat.cdjqsw.cn/api/app/weChatCust"
 DEFAULT_MAX_RESULT_COUNT = 24
 
 # 小程序请求头（Authorization 由 token 动态拼上）
@@ -51,7 +53,8 @@ DEFAULT_MAPPING: dict[str, str] = {
     "usage": "items[0].billWater",
     "bill_amount": "items[0].extendedAmount",
     "arrears": "items[0].extendedAmount",
-    "account_balance": "priceTotal",
+    "account_balance": "_payment.deposit",
+    "total_paid": "_payment.totlaActualMoney",
     "bill_month": "items[0].billMonth",
     "bill_date": "items[0].billDate",
     "read_date": "items[0].readDate",
@@ -96,6 +99,13 @@ SENSOR_TYPES: dict[str, dict] = {
         "device_class": "monetary",
         "state_class": "measurement",
         "icon": "mdi:wallet-outline",
+    },
+    "total_paid": {
+        "name": "累计缴费",
+        "unit": "¥",
+        "device_class": "monetary",
+        "state_class": "total_increasing",
+        "icon": "mdi:cash-check",
     },
     "bill_month": {
         "name": "账单年月",
