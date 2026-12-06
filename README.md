@@ -100,13 +100,19 @@
 
 按顺序排查：
 
-1. HA 主机能否解析 `wechat.cdjqsw.cn`。如果得到 `198.18.x.x`，说明 DNS 被 Clash/OpenClash 的 fake-ip 劫持了。需在路由器 Clash 里给该域名加白名单并设直连规则，例如：
+1. HA 主机能否解析 `wechat.cdjqsw.cn`。如果得到 `198.18.x.x`，说明 DNS 被 Clash/OpenClash 的 fake-ip 劫持了。需在路由器 Clash 里给该域名加白名单并设直连规则，操作如下：
+   openclah——覆写设置——DNS设置——Fake-IP-Filter——黑名单模式——追加
+   ```
+   wechat.cdjqsw.cn
+   +.cdjqsw.cn
+   ```
+   openclah——覆写设置——规则设置——自定义规则
    ```
    DOMAIN-SUFFIX,cdjqsw.cn,DIRECT
    ```
    （fake-ip 黑名单/白名单模式视你的配置而定，目标是让这个域名返回真实 IP。）
-2. 若在容器/HAOS 里遇到 TLS 握手失败（`SSLV3_ALERT_HANDSHAKE_FAILURE`）：服务端是老 IIS，只支持旧加密套件，本集成已自动做兼容处理，一般无需干预。
-3. token 是否复制完整（很长，别截断）。
+3. 若在容器/HAOS 里遇到 TLS 握手失败（`SSLV3_ALERT_HANDSHAKE_FAILURE`）：服务端是老 IIS，只支持旧加密套件，本集成已自动做兼容处理，一般无需干预。
+4. token 是否复制完整（很长，别截断）。
 
 **为什么没有「今天的用水量」**
 
