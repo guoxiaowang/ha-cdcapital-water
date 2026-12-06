@@ -1,0 +1,59 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "成都首创水务",
+        "description": "请填写账户 ID 和从小程序抓到的 Bearer token。水费按月出账，数据每天更新一次。",
+        "data": {
+          "name": "名称",
+          "account_id": "账户 ID",
+          "token": "Bearer token",
+          "scan_interval": "更新间隔（小时）",
+          "verify_ssl": "校验 SSL 证书"
+        },
+        "data_description": {
+          "name": "在 HA 里显示的设备名称",
+          "account_id": "接口 URL 中的账户 ID，不是缴费户号",
+          "token": "小程序请求头里的 Authorization（带不带 Bearer 前缀都可以）",
+          "scan_interval": "水费按月出账，建议 12-24 小时",
+          "verify_ssl": "一般保持开启"
+        }
+      },
+      "mapping": {
+        "title": "字段映射",
+        "description": "接口已连通。下面是各传感器对应的响应字段路径，一般无需改动。",
+        "data": {
+          "mapping": "字段映射（JSON）"
+        }
+      }
+    },
+    "error": {
+      "auth_failed": "token 已失效，请重新抓包并在选项里更新",
+      "cannot_connect": "接口请求失败，请检查网络、账户 ID 和 token",
+      "invalid_account_id": "账户 ID 不能为空",
+      "invalid_token": "token 不能为空",
+      "invalid_mapping": "字段映射不是合法的 JSON 对象"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "成都首创水务 选项",
+        "description": "token 过期后，在小程序里重新抓一次请求头，把新的 Authorization 粘到下面即可恢复。",
+        "data": {
+          "account_id": "账户 ID",
+          "token": "Bearer token",
+          "scan_interval": "更新间隔（小时）",
+          "mapping": "字段映射（JSON）"
+        }
+      }
+    },
+    "error": {
+      "auth_failed": "token 已失效，请重新抓包",
+      "cannot_connect": "新 token 请求失败，请检查是否复制完整",
+      "invalid_account_id": "账户 ID 不能为空",
+      "invalid_token": "token 不能为空",
+      "invalid_mapping": "字段映射不是合法的 JSON 对象"
+    }
+  }
+}
